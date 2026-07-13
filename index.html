@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 5 Prompts That Replaced My Invoicing App · Jon Leigh AI</title>
+<meta name="description" content="The exact 5 Claude Code prompts I used to rebuild Invoice2go from scratch — copy them free.">
+<meta property="og:title" content="The 5 Prompts I Used to Fire My Invoicing App">
+<meta property="og:description" content="Copy the exact 5 prompts I gave AI to rebuild Invoice2go — tracking, PDFs, quotes, white-labeled email.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #f4f2ee; --surface: #ffffff; --surface-2: #f7f5f1;
+    --text: #1b1a17; --muted: #635d54; --faint: #8a8379;
+    --accent: #d94f18; --accent-soft: rgba(217, 79, 24, 0.10);
+    --border: rgba(27, 26, 23, 0.12);
+    --code-bg: #1a1916; --code-text: #ece7df; --code-border: rgba(255,255,255,0.08);
+    --shadow: 0 1px 2px rgba(27,26,23,.04), 0 8px 24px rgba(27,26,23,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15140f; --surface: #1d1b16; --surface-2: #211f19;
+      --text: #ece7df; --muted: #a49c90; --faint: #7c7568;
+      --accent: #f2743e; --accent-soft: rgba(242, 116, 62, 0.12);
+      --border: rgba(236, 231, 223, 0.10);
+      --code-bg: #100f0c; --code-text: #ece7df; --code-border: rgba(255,255,255,0.06);
+      --shadow: none;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f2ee; --surface: #ffffff; --surface-2: #f7f5f1;
+    --text: #1b1a17; --muted: #635d54; --faint: #8a8379;
+    --accent: #d94f18; --accent-soft: rgba(217,79,24,.10);
+    --border: rgba(27,26,23,.12);
+    --code-bg: #1a1916; --code-text: #ece7df; --code-border: rgba(255,255,255,.08);
+    --shadow: 0 1px 2px rgba(27,26,23,.04), 0 8px 24px rgba(27,26,23,.06);
+  }
+  :root[data-theme="dark"] {
+    --bg: #15140f; --surface: #1d1b16; --surface-2: #211f19;
+    --text: #ece7df; --muted: #a49c90; --faint: #7c7568;
+    --accent: #f2743e; --accent-soft: rgba(242,116,62,.12);
+    --border: rgba(236,231,223,.10);
+    --code-bg: #100f0c; --code-text: #ece7df; --code-border: rgba(255,255,255,.06);
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.15rem, 5vw, 2rem) 4rem; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .72rem; font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: clamp(2rem, 6.5vw, 3.1rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 1.1rem; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { font-size: clamp(1.02rem, 2.6vw, 1.18rem); color: var(--muted); margin: 0 0 1.6rem; max-width: 56ch; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: .5rem .7rem; align-items: center;
+    font-size: .82rem; color: var(--faint);
+    padding-bottom: 2rem; margin-bottom: 2.4rem; border-bottom: 1px solid var(--border);
+  }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .meta .sep { opacity: .4; }
+
+  .tip {
+    display: flex; gap: .7rem; align-items: flex-start;
+    background: var(--accent-soft); border: 1px solid var(--border);
+    border-radius: 12px; padding: .9rem 1.05rem; margin-bottom: 2.6rem;
+    font-size: .92rem; color: var(--text);
+  }
+  .tip svg { flex: none; margin-top: 2px; color: var(--accent); }
+  .tip code { font-family: ui-monospace, "SF Mono", Menlo, monospace; background: rgba(127,127,127,.14); padding: .05em .4em; border-radius: 5px; font-size: .88em; }
+
+  .steps { display: flex; flex-direction: column; gap: 1.3rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem 1.35rem 1.15rem; box-shadow: var(--shadow); }
+  .card-head { display: flex; align-items: baseline; gap: .85rem; margin-bottom: 1rem; }
+  .num { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .95rem; font-weight: 700; color: var(--accent); flex: none; letter-spacing: .02em; }
+  .card-head .titles { flex: 1; min-width: 0; }
+  .card-title { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  .card-sub { font-size: .8rem; color: var(--faint); margin-top: .12rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+  .prompt {
+    background: var(--code-bg); color: var(--code-text); border: 1px solid var(--code-border);
+    border-radius: 11px; padding: 1rem 1.05rem;
+    font-family: ui-monospace, "SF Mono", Menlo, "Cascadia Code", monospace;
+    font-size: .875rem; line-height: 1.62; white-space: pre-wrap; word-break: break-word;
+  }
+  .card-actions { display: flex; justify-content: flex-end; margin-top: .85rem; }
+
+  button { font-family: inherit; cursor: pointer; border: none; transition: transform .08s ease, background .15s ease, color .15s ease, border-color .15s ease; }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .copy-btn { display: inline-flex; align-items: center; gap: .45rem; background: transparent; color: var(--muted); border: 1px solid var(--border); padding: .5rem .85rem; border-radius: 9px; font-size: .82rem; font-weight: 600; }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .copy-btn.done { color: #fff; background: var(--accent); border-color: var(--accent); }
+
+  .copy-all-wrap { margin: 2.6rem 0 0; }
+  .copy-all { width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: .5rem; background: var(--accent); color: #fff; padding: .95rem 1rem; border-radius: 13px; font-size: .98rem; font-weight: 700; letter-spacing: .01em; }
+  .copy-all:hover { filter: brightness(1.06); }
+  .copy-all.done { background: #2e7d4f; }
+
+  .outro { margin-top: 3rem; padding-top: 2.2rem; border-top: 1px solid var(--border); }
+  .outro h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 .7rem; letter-spacing: -0.01em; }
+  .outro p { color: var(--muted); font-size: .94rem; margin: 0 0 1rem; }
+  .note { font-size: .84rem; color: var(--faint); margin: 0; padding: .9rem 1.05rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
+  .note b { color: var(--text); }
+  .signoff { margin-top: 2rem; font-size: .85rem; color: var(--faint); }
+  .signoff strong { color: var(--accent); font-weight: 700; }
+
+  .toast { position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%) translateY(1.5rem); background: var(--text); color: var(--bg); padding: .7rem 1.15rem; border-radius: 10px; font-size: .88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 50; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow"><span class="dot"></span>Jon Leigh AI &middot; Free Prompt Pack</span>
+  <h1>The 5 prompts I used to <em>fire my invoicing app</em></h1>
+  <p class="lede">These are the exact prompts I gave Claude Code to rebuild Invoice2go from scratch &mdash; tracking, PDFs, quotes, and white-labeled email &mdash; so I could cancel the subscription and own the tool instead of renting it. Copy them, run them in order.</p>
+  <div class="meta">
+    <span><strong>5 prompts</strong></span><span class="sep">&middot;</span>
+    <span>Run top to bottom</span><span class="sep">&middot;</span>
+    <span>Built with <strong>Claude Code</strong></span><span class="sep">&middot;</span>
+    <span>Hosted free on <strong>Vercel</strong></span>
+  </div>
+
+  <div class="tip">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+    <div>Swap <code>Essetech</code> for your own business name everywhere, and drop in your own logo and details. The prompts do the rest &mdash; you don't need to know how to code.</div>
+  </div>
+
+  <div class="steps">
+    <div class="card">
+      <div class="card-head"><span class="num">01</span><div class="titles"><p class="card-title">Scout the app you're paying for</p><p class="card-sub">Research &rarr; spec sheet</p></div></div>
+      <div class="prompt" id="p1">Do a deep dive into the features of Invoice2go. It's an app I currently use, but I want you to recreate almost an exact replica &mdash; every feature it has &mdash; so I can cancel my subscription and use my own invoice-sending software. It needs invoice tracking, read receipts, a 'mark as paid' option, downloadable PDFs, an estimates/quotes feature, and it all needs to be white-labeled as Essetech. This is the research prompt I'll build the app from next.</div>
+      <div class="card-actions"><button class="copy-btn" data-target="p1">Copy prompt</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="num">02</span><div class="titles"><p class="card-title">Build the app from the spec</p><p class="card-sub">Spec sheet &rarr; working app</p></div></div>
+      <div class="prompt" id="p2">Using this spec sheet, create me a tailored invoicing app I can use on my laptop or phone. Keep it to Essetech for now. Make it very visually appealing &mdash; the invoices need to look really professional. Use my Essetech logo, company name Essetech Pty Ltd, and my business details.</div>
+      <div class="card-actions"><button class="copy-btn" data-target="p2">Copy prompt</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="num">03</span><div class="titles"><p class="card-title">Make the invoices look premium</p><p class="card-sub">Refine the design</p></div></div>
+      <div class="prompt" id="p3">The PDF design isn't great &mdash; the font looks cheap and the invoices don't look premium. Enhance it to be more premium, clean, almost like an Apple-style invoice. (Or, depending on your output: review the app and the invoices and fix where you may have gone wrong.)</div>
+      <div class="card-actions"><button class="copy-btn" data-target="p3">Copy prompt</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="num">04</span><div class="titles"><p class="card-title">Publish it live</p><p class="card-sub">Deploy free to Vercel</p></div></div>
+      <div class="prompt" id="p4">Great, I'm happy with it. Let's make this live and publish it to my Vercel cloud account.</div>
+      <div class="card-actions"><button class="copy-btn" data-target="p4">Copy prompt</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="num">05</span><div class="titles"><p class="card-title">Send invoices from your own name</p><p class="card-sub">White-labeled email via Resend</p></div></div>
+      <div class="prompt" id="p5">Set up the email sending now, using Resend as the email provider, under my Essetech domain, so invoices send white-labeled from me.</div>
+      <div class="card-actions"><button class="copy-btn" data-target="p5">Copy prompt</button></div>
+    </div>
+  </div>
+
+  <div class="copy-all-wrap">
+    <button class="copy-all" id="copyAll">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy all 5 prompts
+    </button>
+  </div>
+
+  <div class="outro">
+    <h2>What you get at the end</h2>
+    <p>A full invoicing app that's yours &mdash; create and track invoices, send professional PDFs, and email them white-labeled from your own domain &mdash; running on a free live link, with no monthly subscription.</p>
+    <p class="note"><b>One honest note:</b> getting the app live is free. Sending email from your <i>own</i> domain (step 05) needs a domain you own &mdash; about $10/year, and totally optional. The app works free without it.</p>
+    <p class="signoff">Made this? Tag me. More builds like this on the channel &mdash; <strong>Jon Leigh AI</strong>.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+  function decode(el){ return el.innerText.trim(); }
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(window.__tt); window.__tt = setTimeout(function(){ t.classList.remove('show'); }, 1600);
+  }
+  function copyText(text, cb){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(cb).catch(function(){ fallback(text); cb(); });
+    } else { fallback(text); cb(); }
+  }
+  function fallback(text){
+    var ta = document.createElement('textarea'); ta.value = text;
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.target);
+      copyText(decode(el), function(){
+        var orig = btn.textContent;
+        btn.classList.add('done'); btn.textContent = 'Copied ✓';
+        toast('Prompt copied');
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.getElementById('copyAll').addEventListener('click', function(){
+    var btn = this;
+    var all = ['p1','p2','p3','p4','p5'].map(function(id, i){
+      return 'PROMPT ' + (i+1) + '\n' + decode(document.getElementById(id));
+    }).join('\n\n\n');
+    copyText(all, function(){
+      var label = btn.innerHTML;
+      btn.classList.add('done'); btn.textContent = 'All 5 copied ✓';
+      toast('All 5 prompts copied');
+      setTimeout(function(){ btn.classList.remove('done'); btn.innerHTML = label; }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
