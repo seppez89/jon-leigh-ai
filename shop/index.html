@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Prompts to Build Your Own Online Shop with AI · Jon Leigh AI</title>
+<meta name="description" content="The exact 3 Claude Code prompts behind highendfire.shop — build a whole store, make your mascot, and strip out the fake trust signals. Copy them free.">
+<meta property="og:title" content="3 Prompts. One Afternoon. Your Own Shop.">
+<meta property="og:description" content="The complete Claude Code build behind highendfire.shop — no Shopify, no Wix, $0/month.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #f4f2ee; --surface: #ffffff; --surface-2: #f7f5f1;
+    --text: #1b1a17; --muted: #635d54; --faint: #8a8379;
+    --accent: #d94f18; --accent-soft: rgba(217, 79, 24, 0.10);
+    --border: rgba(27, 26, 23, 0.12);
+    --code-bg: #1a1916; --code-text: #ece7df; --code-border: rgba(255,255,255,0.08);
+    --shadow: 0 1px 2px rgba(27,26,23,.04), 0 8px 24px rgba(27,26,23,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15140f; --surface: #1d1b16; --surface-2: #211f19;
+      --text: #ece7df; --muted: #a49c90; --faint: #7c7568;
+      --accent: #f2743e; --accent-soft: rgba(242, 116, 62, 0.12);
+      --border: rgba(236, 231, 223, 0.10);
+      --code-bg: #100f0c; --code-text: #ece7df; --code-border: rgba(255,255,255,0.06);
+      --shadow: none;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f2ee; --surface: #ffffff; --surface-2: #f7f5f1;
+    --text: #1b1a17; --muted: #635d54; --faint: #8a8379;
+    --accent: #d94f18; --accent-soft: rgba(217,79,24,.10);
+    --border: rgba(27,26,23,.12);
+    --code-bg: #1a1916; --code-text: #ece7df; --code-border: rgba(255,255,255,.08);
+    --shadow: 0 1px 2px rgba(27,26,23,.04), 0 8px 24px rgba(27,26,23,.06);
+  }
+  :root[data-theme="dark"] {
+    --bg: #15140f; --surface: #1d1b16; --surface-2: #211f19;
+    --text: #ece7df; --muted: #a49c90; --faint: #7c7568;
+    --accent: #f2743e; --accent-soft: rgba(242,116,62,.12);
+    --border: rgba(236,231,223,.10);
+    --code-bg: #100f0c; --code-text: #ece7df; --code-border: rgba(255,255,255,.06);
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.15rem, 5vw, 2rem) 4rem; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .72rem; font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: clamp(2rem, 6.5vw, 3.1rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 1.1rem; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { font-size: clamp(1.02rem, 2.6vw, 1.18rem); color: var(--muted); margin: 0 0 1.6rem; max-width: 56ch; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: .5rem .7rem; align-items: center;
+    font-size: .82rem; color: var(--faint);
+    padding-bottom: 2rem; margin-bottom: 2.4rem; border-bottom: 1px solid var(--border);
+  }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .meta .sep { opacity: .4; }
+
+  .tip {
+    display: flex; gap: .7rem; align-items: flex-start;
+    background: var(--accent-soft); border: 1px solid var(--border);
+    border-radius: 12px; padding: .9rem 1.05rem; margin-bottom: 2.6rem;
+    font-size: .92rem; color: var(--text);
+  }
+  .tip svg { flex: none; margin-top: 2px; color: var(--accent); }
+  .tip code, .warn code, .note code { font-family: ui-monospace, "SF Mono", Menlo, monospace; background: rgba(127,127,127,.14); padding: .05em .4em; border-radius: 5px; font-size: .88em; }
+
+  .fill { background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 1.1rem 1.2rem; margin-bottom: 2.6rem; }
+  .fill h2 { font-size: 1.02rem; font-weight: 700; margin: 0 0 .55rem; letter-spacing: -.01em; }
+  .fill p { margin: 0 0 .7rem; font-size: .93rem; color: var(--muted); }
+  .fill p:last-child { margin-bottom: 0; }
+  .fill .blankline { color: var(--text); font-weight: 600; }
+  .fill .mine { font-style: italic; }
+
+  .steps { display: flex; flex-direction: column; gap: 1.3rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem 1.35rem 1.15rem; box-shadow: var(--shadow); }
+  .card-head { display: flex; align-items: baseline; gap: .85rem; margin-bottom: 1rem; }
+  .num { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .95rem; font-weight: 700; color: var(--accent); flex: none; letter-spacing: .02em; }
+  .card-head .titles { flex: 1; min-width: 0; }
+  .card-title { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  .card-sub { font-size: .8rem; color: var(--faint); margin-top: .12rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+  .card > p.blurb { font-size: .92rem; color: var(--muted); margin: -.35rem 0 1rem; }
+  .prompt {
+    background: var(--code-bg); color: var(--code-text); border: 1px solid var(--code-border);
+    border-radius: 11px; padding: 1rem 1.05rem;
+    font-family: ui-monospace, "SF Mono", Menlo, "Cascadia Code", monospace;
+    font-size: .875rem; line-height: 1.62; white-space: pre-wrap; word-break: break-word;
+  }
+  .prompt.sh { font-size: .84rem; }
+  .card-actions { display: flex; justify-content: flex-end; margin-top: .85rem; }
+
+  .substep { margin-top: 1.6rem; }
+  .substep:first-of-type { margin-top: 0; }
+  .substep h3 { font-size: .95rem; font-weight: 700; margin: 0 0 .6rem; letter-spacing: -.01em; }
+  .substep h3 .step-n { color: var(--accent); font-family: ui-monospace, "SF Mono", Menlo, monospace; margin-right: .45rem; }
+
+  .warn, .note-inline { font-size: .87rem; margin: .85rem 0 0; color: var(--muted); }
+  .warn b, .note-inline b { color: var(--text); }
+
+  button { font-family: inherit; cursor: pointer; border: none; transition: transform .08s ease, background .15s ease, color .15s ease, border-color .15s ease; }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .copy-btn { display: inline-flex; align-items: center; gap: .45rem; background: transparent; color: var(--muted); border: 1px solid var(--border); padding: .5rem .85rem; border-radius: 9px; font-size: .82rem; font-weight: 600; }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .copy-btn.done { color: #fff; background: var(--accent); border-color: var(--accent); }
+
+  .copy-all-wrap { margin: 2.6rem 0 0; }
+  .copy-all { width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: .5rem; background: var(--accent); color: #fff; padding: .95rem 1rem; border-radius: 13px; font-size: .98rem; font-weight: 700; letter-spacing: .01em; }
+  .copy-all:hover { filter: brightness(1.06); }
+  .copy-all.done { background: #2e7d4f; }
+
+  .outro { margin-top: 3rem; padding-top: 2.2rem; border-top: 1px solid var(--border); }
+  .outro h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 .7rem; letter-spacing: -0.01em; }
+  .outro p { color: var(--muted); font-size: .94rem; margin: 0 0 1rem; }
+  .outro .kicker { color: var(--text); font-weight: 700; font-size: 1rem; }
+  .note { font-size: .84rem; color: var(--faint); margin: 0; padding: .9rem 1.05rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
+  .note b { color: var(--text); }
+  .signoff { margin-top: 2rem; font-size: .85rem; color: var(--faint); }
+  .signoff strong { color: var(--accent); font-weight: 700; }
+  .signoff a { color: var(--muted); }
+
+  .toast { position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%) translateY(1.5rem); background: var(--text); color: var(--bg); padding: .7rem 1.15rem; border-radius: 10px; font-size: .88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 50; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow"><span class="dot"></span>Jon Leigh AI &middot; Free Prompt Pack</span>
+  <h1>3 prompts. One afternoon. <em>Your own shop.</em></h1>
+  <p class="lede">The complete build behind <strong>highendfire.shop</strong> &mdash; the store you just watched me walk through. No Shopify, no Wix, no monthly rent. Prompt 1 builds the entire shop. Prompt 2 makes your mascot. Prompt 3 is the one nobody runs and everybody needs.</p>
+  <div class="meta">
+    <span><strong>3 prompts</strong></span><span class="sep">&middot;</span>
+    <span>Run in order</span><span class="sep">&middot;</span>
+    <span>Built with <strong>Claude Code</strong></span><span class="sep">&middot;</span>
+    <span>Runs at <strong>$0/month</strong></span>
+  </div>
+
+  <div class="tip">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+    <div>You need: <b>Claude Code</b>, a <b>Stripe</b> account, a <b>GitHub</b> account, a <b>Vercel</b> account, and any image/video generator (I use Higgsfield). Running cost after this is <b>$0/month</b> &mdash; Stripe only takes its cut when you actually sell something.</div>
+  </div>
+
+  <div class="fill">
+    <h2>⚡ First: fill in this one line</h2>
+    <p>Before you paste anything, finish this sentence. It goes into Prompt 1 and it's the difference between a template and a shop.</p>
+    <p class="blankline">&ldquo;I'm not selling ______. I'm selling ______. It should feel ______, ______ and ______.&rdquo;</p>
+    <p class="mine">Mine: I'm not selling a card, I'm selling the version of you that owns that card. Premium, dark and gallery-like.</p>
+    <p>Skip this and you'll get the average of the internet, because &ldquo;make me a shop&rdquo; has exactly one average answer.</p>
+  </div>
+
+  <div class="steps">
+
+    <div class="card">
+      <div class="card-head"><span class="num">01</span><div class="titles"><p class="card-title">The whole shop</p><p class="card-sub">Empty folder &rarr; live store</p></div></div>
+      <p class="blurb">Open Claude Code in an empty folder and paste this. Swap everything in <code>[BRACKETS]</code>. It'll ask a few questions, then build for a while. Go make a coffee.</p>
+      <div class="prompt" id="p1">Build me a complete static e-commerce site for [BUSINESS NAME], a [WHAT YOU SELL]
+seller based in [COUNTRY].
+
+Write a SPEC.md first with your plan, show it to me, then build it in phases and tell
+me when each phase is done.
+
+── POSITIONING ──
+I'm not selling [ITEM], I'm selling [THE FEELING OF OWNING IT]. This should feel
+[ADJECTIVE], [ADJECTIVE] and [ADJECTIVE] — a gallery, not a supermarket.
+Dark theme, [BRAND COLOUR] as the single accent colour, one bold display font for
+headings. My buyer is [WHO THEY ARE] and the thing they're secretly worried about is
+[THEIR FEAR]. Design every decision around that worry.
+
+── STACK — follow exactly, do not add a framework ──
+Plain HTML, CSS and vanilla JS. No React, no build step, no npm dependencies.
+Serverless functions in /api for anything needing a secret key.
+Deploys to Vercel by pushing to main. Read every key from environment variables and
+never hardcode a secret — tell me which env vars to set when you're done.
+
+── PRODUCTS ──
+No CMS. Products are hardcoded as cards in index.html. Each one has: name,
+[SET/EDITION/VARIANT], condition or grade, price, stock count and multiple photos.
+Sections for [CATEGORY 1], [CATEGORY 2] and [CATEGORY 3].
+Put 3 realistic placeholder products in each so I can see it working.
+
+── COMMERCE — build all of it ──
+Cart drawer that persists in localStorage.
+POST /api/checkout creates a Stripe Checkout session from the cart, collects a shipping
+address, flat-rate domestic shipping at [$X] and international at [$Y], allowed
+countries [LIST].
+A success page that reads the session ID back and confirms the order.
+POST /api/stripe-webhook verifies the Stripe signature on checkout.session.completed
+and emails me the order — items, totals, shipping address.
+Call the Stripe REST API directly with fetch. Do not install the Stripe SDK.
+
+── THE PHOTO VIEWER — this is the most important part ──
+My buyer is on their phone deciding whether there's a flaw on a [$VALUE] item, and
+every second they can't answer that is doubt. Build a fullscreen viewer that feels like
+the iOS Photos app, not like a web lightbox: pinch to zoom, double-tap to zoom to a
+point, swipe between a product's images, pan while zoomed with the edges clamped,
+arrow keys and Escape on desktop, thumbnail strip. Mobile is the priority.
+
+── THE FEEL LAYER — all in one js/effects.js ──
+A soft glow following the cursor. Subtle 3D tilt on product cards. Magnetic buttons
+that lean toward the cursor. Ambient [THEME] particles in the hero. Scroll progress
+bar. Sections fading and rising in as they enter view.
+NON-NEGOTIABLE: throttle every scroll and mousemove handler, scale the effects down on
+touch devices, respect prefers-reduced-motion and switch all of it off. It must not
+drop frames on a mid-range Android. No libraries.
+
+── THE "NOT TODAY" PATH ──
+Most visitors aren't buying today, so build their path too:
+- An email capture, one inline and one exit-intent popup. Desktop triggers on mouse
+  leaving toward the top; mobile triggers on a fast scroll-up after 800px (there is no
+  mouse-out on a phone). Once dismissed, gone for 30 days. Never shows over the cart.
+- A [SELL / TRADE-IN / COMMISSION / ENQUIRY] page — a lead form, not a checkout, with
+  multiple items, photo upload and contact details.
+
+── SEO, do it now not later ──
+Title and meta targeting "[YOUR MAIN BUYER KEYWORD]". JSON-LD for Store, Product on
+every item, FAQPage, and WebSite with SearchAction. An FAQ section answering what
+buyers actually search, mirrored into the schema. sitemap.xml, robots.txt, Open Graph
+and Twitter cards.
+When you're finished, give me a keyword table — keyword, rough monthly volume in
+[COUNTRY], competition, and which section targets it — and flag the ones nothing
+targets yet.</div>
+      <div class="card-actions"><button class="copy-btn" data-target="p1">Copy prompt</button></div>
+
+      <div class="substep">
+        <h3>Then deploy it</h3>
+        <div class="prompt sh" id="p1b">git init &amp;&amp; git add -A &amp;&amp; git commit -m "Initial shop"
+gh repo create [your-shop] --private --source=. --push</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p1b">Copy commands</button></div>
+        <p class="note-inline">Vercel &rarr; <b>Add New &rarr; Project &rarr; import the repo &rarr; Deploy.</b> Add your env vars in Settings &rarr; Environment Variables, redeploy once. From then on <code>git push origin main</code> is your entire deploy pipeline.</p>
+        <p class="warn"><b>The tradeoff, so it doesn't surprise you:</b> no CMS means a price lives in three places &mdash; the data attribute, the visible text, and the JSON-LD. Don't hand-edit it. Just say <i>&ldquo;drop the [product] to [price]&rdquo;</i> and your agent does all three. Great up to ~50 products, painful past that.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="num">02</span><div class="titles"><p class="card-title">The little guy 🧍</p><p class="card-sub">Your face &rarr; waving mascot</p></div></div>
+      <p class="blurb">Four steps, about twenty minutes. The trap in each one is flagged.</p>
+
+      <div class="substep">
+        <h3><span class="step-n">Step 1</span>Your photo &rarr; a collectable figurine of you</h3>
+        <p class="note-inline">Feed a clear, well-lit, <b>full-body</b> photo of yourself as a reference image:</p>
+        <div class="prompt" id="p2a" style="margin-top:.7rem">Turn this person into a hyper-realistic collectable vinyl display figurine of
+themselves. Full body, standing straight, facing camera, feet together, on a small
+round glossy display base.
+
+Wearing a white t-shirt with the [BRAND NAME] logo across the chest, [JEANS], white
+sneakers, and a [EVENT/CONVENTION] lanyard with a badge. Holding up [YOUR PRODUCT] in
+one hand at chest height, other arm relaxed at their side.
+
+Style: premium designer collectable, smooth matte finish, realistic skin and fabric
+texture, soft studio lighting from above, subtle contact shadow on the base.
+Flat green background. Sharp focus, whole figure in frame, nothing cropped.</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p2a">Copy prompt</button></div>
+        <p class="warn">⚠️ <b>Ask for a green background, not white.</b> I used white and paid for it at step 3.<br>🎯 The props &mdash; branded shirt, lanyard, holding your product &mdash; are what make this <i>yours</i> instead of a generic AI avatar. Be specific. Generate 4&ndash;6 and judge on the face.</p>
+      </div>
+
+      <div class="substep">
+        <h3><span class="step-n">Step 2</span>Make him move</h3>
+        <p class="note-inline">Image-to-video, your still as the input frame:</p>
+        <div class="prompt" id="p2b" style="margin-top:.7rem">The figurine raises its free hand and gives a slow friendly wave, then lowers it.
+Everything else stays completely still. Locked-off camera, no zoom, no pan, no
+background movement. Subtle natural motion. 6 seconds.</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p2b">Copy prompt</button></div>
+        <p class="warn">⚠️ <b>One movement only.</b> Ask for two and the face melts. Keep the outtakes, they're funny.</p>
+      </div>
+
+      <div class="substep">
+        <h3><span class="step-n">Step 3</span>Cut the background out</h3>
+        <div class="prompt sh" id="p2c">mkdir -p frames_in frames_out
+ffmpeg -i raw-wave.mp4 -vsync 0 frames_in/%04d.png
+pip install "rembg[cli]" &amp;&amp; rembg p frames_in frames_out</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p2c">Copy commands</button></div>
+        <p class="warn">⚠️ <b>Don't use a colour key</b> if your figure wears white or green &mdash; mine has a white shirt <i>and</i> white shoes on a white background, and keying it punched holes straight through him. <code>rembg</code> looks at the subject, not the colour, so it survives that.</p>
+      </div>
+
+      <div class="substep">
+        <h3><span class="step-n">Step 4</span>Export it twice (the bit nobody tells you)</h3>
+        <p class="note-inline">There is no single transparent video format the whole web supports. You need both:</p>
+        <div class="prompt sh" id="p2d" style="margin-top:.7rem"># Chrome / Firefox / Android — VP9 with alpha
+ffmpeg -framerate 24 -i frames_out/%04d.png \
+  -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 -b:v 0 -crf 30 figurine-wave.webm
+
+# Safari / iOS — HEVC with alpha, tagged hvc1 (macOS)
+ffmpeg -framerate 24 -i frames_out/%04d.png \
+  -c:v hevc_videotoolbox -alpha_quality 0.9 -vtag hvc1 -pix_fmt yuva420p figurine-wave.mov
+
+cp frames_out/0001.png figurine-wave-poster.png</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p2d">Copy commands</button></div>
+        <p class="note-inline" style="margin-top:1.1rem">Then hand it all to your agent with this:</p>
+        <div class="prompt" id="p2e" style="margin-top:.7rem">Put the figurine in the hero, bottom right, standing behind the text. Use both the
+.mov and the .webm in one &lt;video&gt; tag with the .mov listed FIRST (Safari takes it,
+Chrome skips to the webm), the PNG as the poster and as an &lt;img&gt; fallback inside.
+Autoplay, muted, loop, playsinline, pointer-events none.
+
+Then sell the illusion: a blurred [BRAND COLOUR] radial glow behind him, a soft drop
+shadow underneath, and a slow 6-second float so he bobs about 10px. Kill the animation
+on prefers-reduced-motion. On mobile, stack him in-flow below the hero copy instead of
+absolutely positioning him.</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p2e">Copy prompt</button></div>
+        <p class="warn">⚠️ <b>The <code>.mov</code> must be listed before the <code>.webm</code></b> or Chrome grabs the wrong one and half your visitors get a black box where your face should be.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="num">03</span><div class="titles"><p class="card-title">The truth pass ⭐</p><p class="card-sub">The one that matters</p></div></div>
+      <p class="blurb">Run this after everything else.</p>
+      <div class="prompt" id="p3">Go through the entire site and remove anything that isn't verifiably true.
+
+Hunt for and delete:
+- Fake social proof — "someone in [city] just bought this" toasts, live viewer counts,
+  invented reviews, testimonials from people who don't exist
+- Manufactured urgency — countdown timers, "only 3 left, hurry" where the number isn't
+  real, fake sale end dates
+- Unearned trust claims — "100% authenticated", "trusted by 10,000 customers", star
+  ratings from nobody, badges I haven't earned
+- Any statistic, count or credential I never gave you
+
+Where the scarcity is genuinely real, replace the fake urgency with the actual fact
+instead — "41 exist in this grade" rather than "hurry, almost gone".
+
+Then list everything you removed and why, so I can check nothing true got cut.</div>
+      <div class="card-actions"><button class="copy-btn" data-target="p3">Copy prompt</button></div>
+      <p class="warn"><b>Why:</b> ask AI to build a store and it hands you the whole growth-hacker starter pack by default, because that's the average of what it learned from. It looks convincing. That's the problem. In any trust-based market, one buyer clocks one fake badge and you're done.</p>
+      <p class="note-inline" style="margin-top:1.1rem">The real commits from my repo:</p>
+      <div class="prompt sh" id="p3b" style="margin-top:.7rem">Remove fake trust signals from main page
+Remove 'Just Sold' and 'Shipped Today' toast messages
+Replace manufactured urgency with specific scarcity facts
+Remove '100% Authenticated' trust badge</div>
+      <p class="warn">Replacing the fake urgency with the real number didn't cost me sales &mdash; the truth was a better ad than the lie was.</p>
+    </div>
+
+  </div>
+
+  <div class="copy-all-wrap">
+    <button class="copy-all" id="copyAll">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy all 3 prompts
+    </button>
+  </div>
+
+  <div class="outro">
+    <h2>AI gives you the average. Your job is the deleting.</h2>
+    <p class="kicker">The one thing I got wrong</p>
+    <p>I built a shop I'm genuinely proud of and it's done <b>zero online orders</b>, because I spent three months on the build and roughly zero on getting anyone to it.</p>
+    <p>Building is basically free now. Which means building isn't the moat &mdash; being <i>found</i> is. Book the same hours for distribution as you do for the build, and start telling people at 80% instead of 100%.</p>
+    <p class="note"><b>Free to use, no attribution needed.</b> Built with Claude Code. If you ship one, tag me &mdash; I'd genuinely like to see it.</p>
+    <p class="signoff">More builds like this on the channel &mdash; <strong>Jon Leigh AI</strong> &middot; <a href="https://x.com/jonleighai">@jonleighai</a> &mdash; no hype, real builds.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+  function decode(el){ return el.innerText.trim(); }
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(window.__tt); window.__tt = setTimeout(function(){ t.classList.remove('show'); }, 1600);
+  }
+  function copyText(text, cb){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(cb).catch(function(){ fallback(text); cb(); });
+    } else { fallback(text); cb(); }
+  }
+  function fallback(text){
+    var ta = document.createElement('textarea'); ta.value = text;
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.target);
+      copyText(decode(el), function(){
+        var orig = btn.textContent;
+        btn.classList.add('done'); btn.textContent = 'Copied ✓';
+        toast('Copied');
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+  document.getElementById('copyAll').addEventListener('click', function(){
+    var btn = this;
+    var parts = [
+      'PROMPT 1 — THE WHOLE SHOP\n' + decode(document.getElementById('p1')),
+      'PROMPT 2 — THE FIGURINE (step 1: image)\n' + decode(document.getElementById('p2a')) +
+        '\n\n(step 2: image-to-video)\n' + decode(document.getElementById('p2b')) +
+        '\n\n(step 4: put him on the site)\n' + decode(document.getElementById('p2e')),
+      'PROMPT 3 — THE TRUTH PASS\n' + decode(document.getElementById('p3'))
+    ];
+    copyText(parts.join('\n\n\n'), function(){
+      var label = btn.innerHTML;
+      btn.classList.add('done'); btn.textContent = 'All 3 copied ✓';
+      toast('All 3 prompts copied');
+      setTimeout(function(){ btn.classList.remove('done'); btn.innerHTML = label; }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
