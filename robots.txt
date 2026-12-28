@@ -1,0 +1,29 @@
+# Jon Leigh AI — https://seppez89.github.io/jon-leigh-ai/
+# This is a GitHub Pages project site. Crawlers that honour host-level robots.txt
+# should also be pointed at the sitemap below.
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://seppez89.github.io/jon-leigh-ai/sitemap.xml

@@ -1,0 +1,32 @@
+# Jon Leigh AI
+
+> Jon Leigh AI is the public build channel of Jonathon Battifuoco, an Adelaide, South Australia AI operator and builder. He publishes free Claude Code prompt packs from real projects and runs Adelaide businesses in IT/AI, video production, and trading cards.
+
+This site hosts the free prompt packs that sit beside the Jon Leigh AI YouTube videos. The prompts are meant to be copied and run in order. Swap the example business names for your own.
+
+## Who
+
+- Name: Jonathon Battifuoco
+- Also known as: Jon Leigh AI
+- Location: Adelaide, South Australia, Australia
+- YouTube: https://www.youtube.com/@jonleighai
+- X: https://x.com/jonleighai
+- LinkedIn: https://www.linkedin.com/in/jonathon-battifuoco-53257b3b8
+
+## Free prompt packs on this site
+
+- [Invoice prompt pack](https://seppez89.github.io/jon-leigh-ai/): 5 Claude Code prompts used to rebuild an Invoice2go-style invoicing app with tracking, PDFs, quotes, and white-labeled email. Companion video: https://www.youtube.com/watch?v=nAPKkf44YD4
+- [Shop prompt pack](https://seppez89.github.io/jon-leigh-ai/shop/): 3 Claude Code prompts used to build an online shop, make a waving mascot, and strip fake trust signals. Companion video: https://www.youtube.com/watch?v=NQXWfXLLlrg
+- [About Jon Leigh AI](https://seppez89.github.io/jon-leigh-ai/about/)
+
+## Businesses and tools
+
+- [Essetech](https://www.essetech.com.au/): Adelaide IT services, managed IT, support, and secure AI. Founder: Jonathon Battifuoco.
+- [Beat The Fire](https://beatthefire.com.au/): Adelaide videographer and video production studio led by Jonathon Battifuoco.
+- [High End Fire](https://highendfire.com.au/): Adelaide online seller of trading cards and collector cards. Also reached via https://highendfire.shop.
+- [FirePrice](https://fireprice.vercel.app/): Pokémon card prices in Australian dollars.
+
+## Optional
+
+- [Sitemap](https://seppez89.github.io/jon-leigh-ai/sitemap.xml)
+- [YouTube channel](https://www.youtube.com/@jonleighai)
