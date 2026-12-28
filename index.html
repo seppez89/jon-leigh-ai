@@ -1,187 +1,262 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The 5 Prompts That Replaced My Invoicing App · Jon Leigh AI</title>
-<meta name="description" content="The exact 5 Claude Code prompts I used to rebuild Invoice2go from scratch — copy them free.">
-<meta property="og:title" content="The 5 Prompts I Used to Fire My Invoicing App">
-<meta property="og:description" content="Copy the exact 5 prompts I gave AI to rebuild Invoice2go — tracking, PDFs, quotes, white-labeled email.">
-<meta property="og:type" content="website">
-<style>
-  :root {
-    --bg: #f4f2ee; --surface: #ffffff; --surface-2: #f7f5f1;
-    --text: #1b1a17; --muted: #635d54; --faint: #8a8379;
-    --accent: #d94f18; --accent-soft: rgba(217, 79, 24, 0.10);
-    --border: rgba(27, 26, 23, 0.12);
-    --code-bg: #1a1916; --code-text: #ece7df; --code-border: rgba(255,255,255,0.08);
-    --shadow: 0 1px 2px rgba(27,26,23,.04), 0 8px 24px rgba(27,26,23,.06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #15140f; --surface: #1d1b16; --surface-2: #211f19;
-      --text: #ece7df; --muted: #a49c90; --faint: #7c7568;
-      --accent: #f2743e; --accent-soft: rgba(242, 116, 62, 0.12);
-      --border: rgba(236, 231, 223, 0.10);
-      --code-bg: #100f0c; --code-text: #ece7df; --code-border: rgba(255,255,255,0.06);
-      --shadow: none;
+<title>5 Claude Code Prompts to Replace Invoice2go | Jon Leigh AI</title>
+<meta name="description" content="Copy the 5 Claude Code prompts I used to rebuild Invoice2go: tracking, PDFs, quotes and white-labeled email. Free prompt pack from Jon Leigh AI.">
+<meta name="author" content="Jonathon Battifuoco">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#d94f18">
+<link rel="canonical" href="https://seppez89.github.io/jon-leigh-ai/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="sitemap" type="application/xml" href="https://seppez89.github.io/jon-leigh-ai/sitemap.xml">
+<meta property="og:site_name" content="Jon Leigh AI">
+<meta property="og:locale" content="en_AU">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://seppez89.github.io/jon-leigh-ai/">
+<meta property="og:title" content="5 Claude Code Prompts to Replace Invoice2go | Jon Leigh AI">
+<meta property="og:description" content="Copy the 5 Claude Code prompts I used to rebuild Invoice2go: tracking, PDFs, quotes and white-labeled email. Free prompt pack from Jon Leigh AI.">
+<meta property="og:image" content="https://seppez89.github.io/jon-leigh-ai/assets/og-invoice.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jon Leigh AI invoice prompt pack: the 5 prompts used to fire an invoicing app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jonleighai">
+<meta name="twitter:creator" content="@jonleighai">
+<meta name="twitter:title" content="5 Claude Code Prompts to Replace Invoice2go | Jon Leigh AI">
+<meta name="twitter:description" content="Copy the 5 Claude Code prompts I used to rebuild Invoice2go: tracking, PDFs, quotes and white-labeled email. Free prompt pack from Jon Leigh AI.">
+<meta name="twitter:image" content="https://seppez89.github.io/jon-leigh-ai/assets/og-invoice.png">
+<meta name="twitter:image:alt" content="Jon Leigh AI invoice prompt pack: the 5 prompts used to fire an invoicing app">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://seppez89.github.io/jon-leigh-ai/#person",
+      "name": "Jonathon Battifuoco",
+      "alternateName": ["Jon Leigh AI", "Jon Leigh Ai"],
+      "url": "https://seppez89.github.io/jon-leigh-ai/about/",
+      "jobTitle": "AI operator and builder",
+      "description": "Adelaide, South Australia AI operator and builder. Publishes free Claude Code prompt packs as Jon Leigh AI and founded Essetech.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Adelaide",
+        "addressRegion": "South Australia",
+        "addressCountry": "AU"
+      },
+      "sameAs": [
+        "https://x.com/jonleighai",
+        "https://www.youtube.com/@jonleighai",
+        "https://www.linkedin.com/in/jonathon-battifuoco-53257b3b8",
+        "https://www.essetech.com.au/",
+        "https://beatthefire.com.au/",
+        "https://highendfire.com.au/",
+        "https://fireprice.vercel.app/"
+      ],
+      "worksFor": { "@id": "https://www.essetech.com.au/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.essetech.com.au/#organization",
+      "name": "Essetech",
+      "url": "https://www.essetech.com.au/",
+      "founder": { "@id": "https://seppez89.github.io/jon-leigh-ai/#person" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://seppez89.github.io/jon-leigh-ai/#website",
+      "name": "Jon Leigh AI",
+      "url": "https://seppez89.github.io/jon-leigh-ai/",
+      "description": "Free Claude Code prompt packs from Jon Leigh AI, the Adelaide build channel of Jonathon Battifuoco.",
+      "inLanguage": "en-AU",
+      "publisher": { "@id": "https://seppez89.github.io/jon-leigh-ai/#person" }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://seppez89.github.io/jon-leigh-ai/#article",
+      "headline": "The 5 prompts I used to fire my invoicing app",
+      "description": "Copy the 5 Claude Code prompts I used to rebuild Invoice2go: tracking, PDFs, quotes and white-labeled email.",
+      "inLanguage": "en-AU",
+      "mainEntityOfPage": "https://seppez89.github.io/jon-leigh-ai/",
+      "author": { "@id": "https://seppez89.github.io/jon-leigh-ai/#person" },
+      "publisher": { "@id": "https://seppez89.github.io/jon-leigh-ai/#person" },
+      "image": "https://seppez89.github.io/jon-leigh-ai/assets/og-invoice.png",
+      "isPartOf": { "@id": "https://seppez89.github.io/jon-leigh-ai/#website" },
+      "about": ["Claude Code", "invoicing app", "Invoice2go"],
+      "video": {
+        "@type": "VideoObject",
+        "name": "I Cancelled My Invoicing App and Rebuilt It With AI in a Weekend!!",
+        "url": "https://www.youtube.com/watch?v=nAPKkf44YD4",
+        "embedUrl": "https://www.youtube.com/embed/nAPKkf44YD4",
+        "thumbnailUrl": "https://i.ytimg.com/vi/nAPKkf44YD4/hqdefault.jpg",
+        "description": "Jon Leigh AI rebuilds an invoicing app with AI after cancelling a subscription invoicing tool."
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://seppez89.github.io/jon-leigh-ai/#howto",
+      "name": "Rebuild an invoicing app with 5 Claude Code prompts",
+      "description": "Run these 5 prompts in order to rebuild invoice tracking, PDFs, quotes and white-labeled email.",
+      "tool": [{ "@type": "HowToTool", "name": "Claude Code" }],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Scout the app you're paying for", "url": "https://seppez89.github.io/jon-leigh-ai/#step-1", "text": "Ask Claude Code to research Invoice2go and write a spec covering tracking, read receipts, mark as paid, PDFs, quotes and white-label branding." },
+        { "@type": "HowToStep", "position": 2, "name": "Build the app from the spec", "url": "https://seppez89.github.io/jon-leigh-ai/#step-2", "text": "Use the spec to build a laptop and phone invoicing app with your own logo, company name and business details." },
+        { "@type": "HowToStep", "position": 3, "name": "Make the invoices look premium", "url": "https://seppez89.github.io/jon-leigh-ai/#step-3", "text": "Refine the PDF design until the invoices look clean and premium." },
+        { "@type": "HowToStep", "position": 4, "name": "Publish it live", "url": "https://seppez89.github.io/jon-leigh-ai/#step-4", "text": "Deploy the finished app to a free Vercel project." },
+        { "@type": "HowToStep", "position": 5, "name": "Send invoices from your own name", "url": "https://seppez89.github.io/jon-leigh-ai/#step-5", "text": "Optionally send invoices with Resend from a domain you own so the email is white-labeled." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://seppez89.github.io/jon-leigh-ai/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the 5 invoice prompts?",
+          "acceptedAnswer": { "@type": "Answer", "text": "They are the Claude Code prompts used to research Invoice2go, build a replacement invoicing app, improve the invoice design, publish it live, and send white-labeled email." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to know how to code?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Swap the example business name for your own, add your logo and details, then run the prompts in order." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the prompt pack free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The prompts are free to copy. Hosting the finished app on Vercel can also be free. Sending email from your own domain needs a domain you own, which is optional." }
+        },
+        {
+          "@type": "Question",
+          "name": "Who made this prompt pack?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Jonathon Battifuoco, who publishes as Jon Leigh AI from Adelaide, South Australia. The companion video is on the Jon Leigh Ai YouTube channel." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Jon Leigh AI", "item": "https://seppez89.github.io/jon-leigh-ai/" },
+        { "@type": "ListItem", "position": 2, "name": "Invoice prompt pack", "item": "https://seppez89.github.io/jon-leigh-ai/" }
+      ]
     }
-  }
-  :root[data-theme="light"] {
-    --bg: #f4f2ee; --surface: #ffffff; --surface-2: #f7f5f1;
-    --text: #1b1a17; --muted: #635d54; --faint: #8a8379;
-    --accent: #d94f18; --accent-soft: rgba(217,79,24,.10);
-    --border: rgba(27,26,23,.12);
-    --code-bg: #1a1916; --code-text: #ece7df; --code-border: rgba(255,255,255,.08);
-    --shadow: 0 1px 2px rgba(27,26,23,.04), 0 8px 24px rgba(27,26,23,.06);
-  }
-  :root[data-theme="dark"] {
-    --bg: #15140f; --surface: #1d1b16; --surface-2: #211f19;
-    --text: #ece7df; --muted: #a49c90; --faint: #7c7568;
-    --accent: #f2743e; --accent-soft: rgba(242,116,62,.12);
-    --border: rgba(236,231,223,.10);
-    --code-bg: #100f0c; --code-text: #ece7df; --code-border: rgba(255,255,255,.06);
-    --shadow: none;
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    line-height: 1.6; -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.15rem, 5vw, 2rem) 4rem; }
-
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: .5rem;
-    font-size: .72rem; font-weight: 700; letter-spacing: .16em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem;
-  }
-  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  h1 { font-size: clamp(2rem, 6.5vw, 3.1rem); line-height: 1.04; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 1.1rem; text-wrap: balance; }
-  h1 em { font-style: normal; color: var(--accent); }
-  .lede { font-size: clamp(1.02rem, 2.6vw, 1.18rem); color: var(--muted); margin: 0 0 1.6rem; max-width: 56ch; }
-  .meta {
-    display: flex; flex-wrap: wrap; gap: .5rem .7rem; align-items: center;
-    font-size: .82rem; color: var(--faint);
-    padding-bottom: 2rem; margin-bottom: 2.4rem; border-bottom: 1px solid var(--border);
-  }
-  .meta strong { color: var(--text); font-weight: 600; }
-  .meta .sep { opacity: .4; }
-
-  .tip {
-    display: flex; gap: .7rem; align-items: flex-start;
-    background: var(--accent-soft); border: 1px solid var(--border);
-    border-radius: 12px; padding: .9rem 1.05rem; margin-bottom: 2.6rem;
-    font-size: .92rem; color: var(--text);
-  }
-  .tip svg { flex: none; margin-top: 2px; color: var(--accent); }
-  .tip code { font-family: ui-monospace, "SF Mono", Menlo, monospace; background: rgba(127,127,127,.14); padding: .05em .4em; border-radius: 5px; font-size: .88em; }
-
-  .steps { display: flex; flex-direction: column; gap: 1.3rem; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.35rem 1.35rem 1.15rem; box-shadow: var(--shadow); }
-  .card-head { display: flex; align-items: baseline; gap: .85rem; margin-bottom: 1rem; }
-  .num { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .95rem; font-weight: 700; color: var(--accent); flex: none; letter-spacing: .02em; }
-  .card-head .titles { flex: 1; min-width: 0; }
-  .card-title { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
-  .card-sub { font-size: .8rem; color: var(--faint); margin-top: .12rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
-  .prompt {
-    background: var(--code-bg); color: var(--code-text); border: 1px solid var(--code-border);
-    border-radius: 11px; padding: 1rem 1.05rem;
-    font-family: ui-monospace, "SF Mono", Menlo, "Cascadia Code", monospace;
-    font-size: .875rem; line-height: 1.62; white-space: pre-wrap; word-break: break-word;
-  }
-  .card-actions { display: flex; justify-content: flex-end; margin-top: .85rem; }
-
-  button { font-family: inherit; cursor: pointer; border: none; transition: transform .08s ease, background .15s ease, color .15s ease, border-color .15s ease; }
-  button:active { transform: translateY(1px); }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .copy-btn { display: inline-flex; align-items: center; gap: .45rem; background: transparent; color: var(--muted); border: 1px solid var(--border); padding: .5rem .85rem; border-radius: 9px; font-size: .82rem; font-weight: 600; }
-  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
-  .copy-btn.done { color: #fff; background: var(--accent); border-color: var(--accent); }
-
-  .copy-all-wrap { margin: 2.6rem 0 0; }
-  .copy-all { width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: .5rem; background: var(--accent); color: #fff; padding: .95rem 1rem; border-radius: 13px; font-size: .98rem; font-weight: 700; letter-spacing: .01em; }
-  .copy-all:hover { filter: brightness(1.06); }
-  .copy-all.done { background: #2e7d4f; }
-
-  .outro { margin-top: 3rem; padding-top: 2.2rem; border-top: 1px solid var(--border); }
-  .outro h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 .7rem; letter-spacing: -0.01em; }
-  .outro p { color: var(--muted); font-size: .94rem; margin: 0 0 1rem; }
-  .note { font-size: .84rem; color: var(--faint); margin: 0; padding: .9rem 1.05rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
-  .note b { color: var(--text); }
-  .signoff { margin-top: 2rem; font-size: .85rem; color: var(--faint); }
-  .signoff strong { color: var(--accent); font-weight: 700; }
-
-  .toast { position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%) translateY(1.5rem); background: var(--text); color: var(--bg); padding: .7rem 1.15rem; border-radius: 10px; font-size: .88rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 50; }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <div class="wrap">
-  <span class="eyebrow"><span class="dot"></span>Jon Leigh AI &middot; Free Prompt Pack</span>
-  <h1>The 5 prompts I used to <em>fire my invoicing app</em></h1>
-  <p class="lede">These are the exact prompts I gave Claude Code to rebuild Invoice2go from scratch &mdash; tracking, PDFs, quotes, and white-labeled email &mdash; so I could cancel the subscription and own the tool instead of renting it. Copy them, run them in order.</p>
-  <div class="meta">
-    <span><strong>5 prompts</strong></span><span class="sep">&middot;</span>
-    <span>Run top to bottom</span><span class="sep">&middot;</span>
-    <span>Built with <strong>Claude Code</strong></span><span class="sep">&middot;</span>
-    <span>Hosted free on <strong>Vercel</strong></span>
-  </div>
+  <header class="site-header">
+    <a class="brand" href="./">Jon Leigh <span>AI</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./" aria-current="page">Invoice prompts</a>
+      <a href="shop/">Shop prompts</a>
+      <a href="about/">About</a>
+    </nav>
+  </header>
 
-  <div class="tip">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
-    <div>Swap <code>Essetech</code> for your own business name everywhere, and drop in your own logo and details. The prompts do the rest &mdash; you don't need to know how to code.</div>
-  </div>
+  <main id="content">
+    <p class="crumbs"><a href="about/">Jon Leigh AI</a> · Free prompt pack</p>
+    <span class="eyebrow"><span class="dot"></span>Jon Leigh AI · Free Prompt Pack</span>
+    <h1>The 5 prompts I used to <em>fire my invoicing app</em></h1>
+    <p class="lede">These are the exact prompts I gave Claude Code to rebuild Invoice2go from scratch — tracking, PDFs, quotes, and white-labeled email — so I could cancel the subscription and own the tool instead of renting it. Copy them, run them in order.</p>
+    <div class="meta">
+      <span><strong>5 prompts</strong></span><span class="sep">·</span>
+      <span>Run top to bottom</span><span class="sep">·</span>
+      <span>Built with <strong>Claude Code</strong></span><span class="sep">·</span>
+      <span>From <a href="https://www.youtube.com/watch?v=nAPKkf44YD4">the YouTube build</a></span>
+    </div>
 
-  <div class="steps">
-    <div class="card">
-      <div class="card-head"><span class="num">01</span><div class="titles"><p class="card-title">Scout the app you're paying for</p><p class="card-sub">Research &rarr; spec sheet</p></div></div>
-      <div class="prompt" id="p1">Do a deep dive into the features of Invoice2go. It's an app I currently use, but I want you to recreate almost an exact replica &mdash; every feature it has &mdash; so I can cancel my subscription and use my own invoice-sending software. It needs invoice tracking, read receipts, a 'mark as paid' option, downloadable PDFs, an estimates/quotes feature, and it all needs to be white-labeled as Essetech. This is the research prompt I'll build the app from next.</div>
-      <div class="card-actions"><button class="copy-btn" data-target="p1">Copy prompt</button></div>
+    <div class="tip">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+      <div>Swap <code>Essetech</code> for your own business name everywhere, and drop in your own logo and details. The prompts do the rest — you don't need to know how to code.</div>
     </div>
-    <div class="card">
-      <div class="card-head"><span class="num">02</span><div class="titles"><p class="card-title">Build the app from the spec</p><p class="card-sub">Spec sheet &rarr; working app</p></div></div>
-      <div class="prompt" id="p2">Using this spec sheet, create me a tailored invoicing app I can use on my laptop or phone. Keep it to Essetech for now. Make it very visually appealing &mdash; the invoices need to look really professional. Use my Essetech logo, company name Essetech Pty Ltd, and my business details.</div>
-      <div class="card-actions"><button class="copy-btn" data-target="p2">Copy prompt</button></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><span class="num">03</span><div class="titles"><p class="card-title">Make the invoices look premium</p><p class="card-sub">Refine the design</p></div></div>
-      <div class="prompt" id="p3">The PDF design isn't great &mdash; the font looks cheap and the invoices don't look premium. Enhance it to be more premium, clean, almost like an Apple-style invoice. (Or, depending on your output: review the app and the invoices and fix where you may have gone wrong.)</div>
-      <div class="card-actions"><button class="copy-btn" data-target="p3">Copy prompt</button></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><span class="num">04</span><div class="titles"><p class="card-title">Publish it live</p><p class="card-sub">Deploy free to Vercel</p></div></div>
-      <div class="prompt" id="p4">Great, I'm happy with it. Let's make this live and publish it to my Vercel cloud account.</div>
-      <div class="card-actions"><button class="copy-btn" data-target="p4">Copy prompt</button></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><span class="num">05</span><div class="titles"><p class="card-title">Send invoices from your own name</p><p class="card-sub">White-labeled email via Resend</p></div></div>
-      <div class="prompt" id="p5">Set up the email sending now, using Resend as the email provider, under my Essetech domain, so invoices send white-labeled from me.</div>
-      <div class="card-actions"><button class="copy-btn" data-target="p5">Copy prompt</button></div>
-    </div>
-  </div>
 
-  <div class="copy-all-wrap">
-    <button class="copy-all" id="copyAll">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-      Copy all 5 prompts
-    </button>
-  </div>
+    <div class="steps">
+      <article class="card" id="step-1">
+        <div class="card-head"><span class="num">01</span><div class="titles"><h2 class="card-title">Scout the app you're paying for</h2><p class="card-sub">Research → spec sheet</p></div></div>
+        <div class="prompt" id="p1">Do a deep dive into the features of Invoice2go. It's an app I currently use, but I want you to recreate almost an exact replica — every feature it has — so I can cancel my subscription and use my own invoice-sending software. It needs invoice tracking, read receipts, a 'mark as paid' option, downloadable PDFs, an estimates/quotes feature, and it all needs to be white-labeled as Essetech. This is the research prompt I'll build the app from next.</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p1" type="button">Copy prompt</button></div>
+      </article>
+      <article class="card" id="step-2">
+        <div class="card-head"><span class="num">02</span><div class="titles"><h2 class="card-title">Build the app from the spec</h2><p class="card-sub">Spec sheet → working app</p></div></div>
+        <div class="prompt" id="p2">Using this spec sheet, create me a tailored invoicing app I can use on my laptop or phone. Keep it to Essetech for now. Make it very visually appealing — the invoices need to look really professional. Use my Essetech logo, company name Essetech Pty Ltd, and my business details.</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p2" type="button">Copy prompt</button></div>
+      </article>
+      <article class="card" id="step-3">
+        <div class="card-head"><span class="num">03</span><div class="titles"><h2 class="card-title">Make the invoices look premium</h2><p class="card-sub">Refine the design</p></div></div>
+        <div class="prompt" id="p3">The PDF design isn't great — the font looks cheap and the invoices don't look premium. Enhance it to be more premium, clean, almost like an Apple-style invoice. (Or, depending on your output: review the app and the invoices and fix where you may have gone wrong.)</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p3" type="button">Copy prompt</button></div>
+      </article>
+      <article class="card" id="step-4">
+        <div class="card-head"><span class="num">04</span><div class="titles"><h2 class="card-title">Publish it live</h2><p class="card-sub">Deploy free to Vercel</p></div></div>
+        <div class="prompt" id="p4">Great, I'm happy with it. Let's make this live and publish it to my Vercel cloud account.</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p4" type="button">Copy prompt</button></div>
+      </article>
+      <article class="card" id="step-5">
+        <div class="card-head"><span class="num">05</span><div class="titles"><h2 class="card-title">Send invoices from your own name</h2><p class="card-sub">White-labeled email via Resend</p></div></div>
+        <div class="prompt" id="p5">Set up the email sending now, using Resend as the email provider, under my Essetech domain, so invoices send white-labeled from me.</div>
+        <div class="card-actions"><button class="copy-btn" data-target="p5" type="button">Copy prompt</button></div>
+      </article>
+    </div>
 
-  <div class="outro">
-    <h2>What you get at the end</h2>
-    <p>A full invoicing app that's yours &mdash; create and track invoices, send professional PDFs, and email them white-labeled from your own domain &mdash; running on a free live link, with no monthly subscription.</p>
-    <p class="note"><b>One honest note:</b> getting the app live is free. Sending email from your <i>own</i> domain (step 05) needs a domain you own &mdash; about $10/year, and totally optional. The app works free without it.</p>
-    <p>Next step: write down the job of chasing those invoices so AI can do it. I put a <a href="https://www.essetech.com.au/kits/free/ai-agent-instructions-template/" style="color:inherit">free AI agent instructions template</a> and a <a href="https://www.essetech.com.au/kits/free/overdue-invoice-reminder-email/" style="color:inherit">free overdue invoice email tool</a> on my business site, Essetech. No sign-up. The full set is in the <a href="https://www.essetech.com.au/kits/ai-office-team-starter-kit/" style="color:inherit">AI Office Team kit</a>, which is paid.</p>
-    <p class="signoff">Made this? Tag me. More builds like this on the channel &mdash; <strong>Jon Leigh AI</strong>.</p>
-  </div>
+    <div class="copy-all-wrap">
+      <button class="copy-all" id="copyAll" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        Copy all 5 prompts
+      </button>
+    </div>
+
+    <section class="outro">
+      <h2>What you get at the end</h2>
+      <p>A full invoicing app that's yours — create and track invoices, send professional PDFs, and email them white-labeled from your own domain — running on a free live link, with no monthly subscription.</p>
+      <p class="note"><b>One honest note:</b> getting the app live is free. Sending email from your <i>own</i> domain (step 05) needs a domain you own — about $10/year, and totally optional. The app works free without it.</p>
+      <p>Next step: write down the job of chasing those invoices so AI can do it. I put a <a href="https://www.essetech.com.au/kits/free/ai-agent-instructions-template/">free AI agent instructions template</a> and a <a href="https://www.essetech.com.au/kits/free/overdue-invoice-reminder-email/">free overdue invoice email tool</a> on my business site, Essetech. No sign-up. The full set is in the <a href="https://www.essetech.com.au/kits/ai-office-team-starter-kit/">AI Office Team kit</a>, which is paid.</p>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Invoice prompt pack FAQ</h2>
+      <details>
+        <summary>What are the 5 invoice prompts?</summary>
+        <p>They are the Claude Code prompts used to research Invoice2go, build a replacement invoicing app, improve the invoice design, publish it live, and send white-labeled email.</p>
+      </details>
+      <details>
+        <summary>Do I need to know how to code?</summary>
+        <p>No. Swap the example business name for your own, add your logo and details, then run the prompts in order.</p>
+      </details>
+      <details>
+        <summary>Is the prompt pack free?</summary>
+        <p>Yes. The prompts are free to copy. Hosting the finished app on Vercel can also be free. Sending email from your own domain needs a domain you own, which is optional.</p>
+      </details>
+      <details>
+        <summary>Who made this prompt pack?</summary>
+        <p>Jonathon Battifuoco, who publishes as <a href="about/">Jon Leigh AI</a> from Adelaide, South Australia. Watch the companion video on <a href="https://www.youtube.com/watch?v=nAPKkf44YD4">YouTube</a>.</p>
+      </details>
+    </section>
+
+    <section class="related">
+      <h2>More free builds</h2>
+      <ul>
+        <li><a href="shop/">3 prompts to build your own online shop</a></li>
+        <li><a href="about/">About Jon Leigh AI and the businesses behind the builds</a></li>
+        <li><a href="https://www.youtube.com/@jonleighai">Jon Leigh Ai on YouTube</a></li>
+      </ul>
+      <p class="signoff">Made this? Tag me. More builds like this on the channel — <strong>Jon Leigh AI</strong>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Jon Leigh AI is Jonathon Battifuoco, an Adelaide AI operator and builder. <a href="about/">About</a> · <a href="https://x.com/jonleighai">@jonleighai</a></p>
+    <p><a href="https://www.essetech.com.au/">Essetech</a> · <a href="https://beatthefire.com.au/">Beat The Fire</a> · <a href="https://highendfire.com.au/">High End Fire</a> · <a href="https://fireprice.vercel.app/">FirePrice</a></p>
+  </footer>
 </div>
 
-<div class="toast" id="toast">Copied to clipboard</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
 
 <script>
   function decode(el){ return el.innerText.trim(); }
